@@ -1,0 +1,31 @@
+package fr.serveur.claims.gui;
+
+import fr.serveur.claims.model.Claim;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+
+/**
+ * Permet de savoir, dans le listener, quel menu custom est ouvert et
+ * quelles données (claim concerné, etc.) lui sont associées.
+ */
+public class ClaimGUIHolder implements InventoryHolder {
+
+    public enum Type { MAIN, LIST, DETAIL, SHOP, MERGE_SELECT }
+
+    private final Type type;
+    private final Claim relatedClaim; // utilisé par DETAIL / MERGE_SELECT
+    private Inventory inventory;
+
+    public ClaimGUIHolder(Type type, Claim relatedClaim) {
+        this.type = type;
+        this.relatedClaim = relatedClaim;
+    }
+
+    public Type getType() { return type; }
+    public Claim getRelatedClaim() { return relatedClaim; }
+
+    public void setInventory(Inventory inventory) { this.inventory = inventory; }
+
+    @Override
+    public Inventory getInventory() { return inventory; }
+}
